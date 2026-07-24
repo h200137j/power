@@ -8,7 +8,7 @@ import LcdReadout from './components/LcdReadout'
 import StripChart from './components/StripChart'
 import './App.css'
 
-const MAX_WATTS = 100
+const MAX_WATTS = 50
 const HISTORY_LEN = 90
 
 function accentFor(status: string): string {
@@ -61,6 +61,11 @@ export default function App() {
     return (
         <div className="stage">
             <div className="device">
+                <span className="screw screw-tl"/>
+                <span className="screw screw-tr"/>
+                <span className="screw screw-bl"/>
+                <span className="screw screw-br"/>
+
                 <Nameplate
                     model={info.ModelName}
                     serial={info.SerialNumber}
@@ -87,7 +92,10 @@ export default function App() {
                     </div>
                 </div>
 
-                <StripChart samples={history} maxWatts={MAX_WATTS} accent={accent}/>
+                <div className="strip-chart-wrap">
+                    <span className="strip-chart-label">Power draw · last {HISTORY_LEN}s</span>
+                    <StripChart samples={history} maxWatts={MAX_WATTS} accent={accent}/>
+                </div>
             </div>
         </div>
     )

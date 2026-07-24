@@ -26,10 +26,10 @@ func main() {
 
 	err := wails.Run(&options.App{
 		Title:     "Power Monitor",
-		Width:     660,
-		Height:    540,
-		MinWidth:  520,
-		MinHeight: 460,
+		Width:     860,
+		Height:    680,
+		MinWidth:  680,
+		MinHeight: 580,
 		AssetServer: &assetserver.Options{
 			Assets: distFS,
 		},

@@ -6,7 +6,9 @@
     justify-content: center;
     padding: 24px;
     background:
-        radial-gradient(ellipse at 50% 30%, #1a1e25 0%, var(--bg) 65%);
+        radial-gradient(ellipse at 50% 20%, #23272f 0%, transparent 55%),
+        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.012) 0px, rgba(255, 255, 255, 0.012) 1px, transparent 1px, transparent 3px),
+        radial-gradient(ellipse at 50% 50%, #191c22 0%, var(--bg) 70%);
 }
 
 .loading {
@@ -16,16 +18,51 @@
 }
 
 .device {
+    position: relative;
     width: 100%;
-    max-width: 560px;
-    background: var(--panel);
-    border: 1px solid var(--bezel);
-    border-radius: 6px;
+    max-width: 740px;
+    background:
+        linear-gradient(165deg, var(--panel-hi) 0%, var(--panel) 40%, #181b21 100%);
+    border: 1px solid #0a0b0d;
+    border-radius: 13px;
     box-shadow:
-        0 30px 60px -20px rgba(0, 0, 0, 0.6),
-        inset 0 1px 0 rgba(255, 255, 255, 0.03);
-    padding: 22px 26px 26px;
+        0 50px 90px -24px rgba(0, 0, 0, 0.75),
+        0 1px 0 rgba(255, 255, 255, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06),
+        inset 0 0 0 1px rgba(0, 0, 0, 0.4),
+        inset 0 -22px 38px -24px rgba(0, 0, 0, 0.5);
+    padding: 32px 38px 36px;
 }
+
+/* -- Chassis screws -- */
+
+.screw {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background:
+        linear-gradient(135deg, #7a828c 0%, var(--screw) 35%, #24272b 100%);
+    box-shadow:
+        0 1px 2px rgba(0, 0, 0, 0.6),
+        inset 0 0 0 1px rgba(0, 0, 0, 0.5);
+}
+
+.screw::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 15%;
+    width: 70%;
+    height: 1px;
+    background: rgba(10, 11, 13, 0.75);
+    transform: translateY(-50%) rotate(28deg);
+}
+
+.screw-tl { top: 13px; left: 13px; }
+.screw-tr { top: 13px; right: 13px; }
+.screw-bl { bottom: 13px; left: 13px; }
+.screw-br { bottom: 13px; right: 13px; }
 
 /* -- Nameplate -- */
 
@@ -33,15 +70,27 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-bottom: 16px;
-    margin-bottom: 20px;
+    padding-bottom: 20px;
+    margin-bottom: 26px;
     border-bottom: 1px solid var(--hairline);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 .nameplate-id {
     display: flex;
     align-items: baseline;
-    gap: 10px;
+    gap: 13px;
+}
+
+.nameplate-mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin-right: 2px;
+    color: var(--copper);
+    filter: drop-shadow(0 0 5px rgba(214, 138, 69, 0.45));
 }
 
 .nameplate-eyebrow {
@@ -49,57 +98,59 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.16em;
-    font-size: 12px;
+    font-size: 15px;
     color: var(--text-dim);
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
 }
 
 .nameplate-model {
     font-family: var(--font-display);
     font-weight: 800;
-    font-size: 18px;
+    font-size: 24px;
     letter-spacing: 0.02em;
     color: var(--text);
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.4);
 }
 
 .nameplate-serial {
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: 15px;
     color: var(--text-dim);
 }
 
 .nameplate-state {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 11px;
+    padding: 7px 14px 7px 11px;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(0, 0, 0, 0.4);
+    border-radius: 24px;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5);
 }
 
 .state-led {
-    width: 9px;
-    height: 9px;
+    position: relative;
+    width: 11px;
+    height: 11px;
     border-radius: 50%;
     background: var(--text-dim);
-    box-shadow: 0 0 6px currentColor;
+    box-shadow: 0 0 4px currentColor;
 }
 
-.state-led.copper {
-    background: var(--copper);
-    color: var(--copper);
+.state-led::after {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    background: radial-gradient(circle, currentColor, transparent 70%);
+    opacity: 0.35;
 }
 
-.state-led.teal {
-    background: var(--teal);
-    color: var(--teal);
-}
-
-.state-led.warn {
-    background: var(--warn);
-    color: var(--warn);
-}
-
-.state-led.dim {
-    background: var(--text-dim);
-    color: var(--text-dim);
-}
+.state-led.copper { background: var(--copper); color: var(--copper); }
+.state-led.teal { background: var(--teal); color: var(--teal); }
+.state-led.warn { background: var(--warn); color: var(--warn); }
+.state-led.dim { background: var(--text-dim); color: var(--text-dim); }
 
 .state-led.breathe {
     animation: breathe 2.4s ease-in-out infinite;
@@ -107,12 +158,12 @@
 
 @keyframes breathe {
     0%, 100% {
-        opacity: 0.5;
+        opacity: 0.55;
         box-shadow: 0 0 3px currentColor;
     }
     50% {
         opacity: 1;
-        box-shadow: 0 0 10px currentColor;
+        box-shadow: 0 0 12px currentColor;
     }
 }
 
@@ -121,37 +172,52 @@
 .readout-row {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 28px;
 }
 
 .gauge-block {
     position: relative;
-    flex: 0 0 240px;
+    flex: 0 0 320px;
 }
 
 .needle-gauge {
+    position: relative;
     width: 100%;
     height: auto;
     display: block;
-    overflow: visible;
+    overflow: hidden;
+    border-radius: 6px;
 }
 
 .gauge-track {
     fill: none;
-    stroke: var(--hairline);
-    stroke-width: 6;
+    stroke: rgba(0, 0, 0, 0.5);
+    stroke-width: 7;
     stroke-linecap: round;
 }
 
 .gauge-fill {
     fill: none;
-    stroke-width: 6;
+    stroke-width: 5;
     stroke-linecap: round;
+    filter: drop-shadow(0 0 4px currentColor);
     transition: stroke-dasharray 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
+.gauge-redline {
+    fill: none;
+    stroke: var(--warn);
+    stroke-width: 7;
+    stroke-linecap: round;
+    opacity: 0.55;
+}
+
+.gauge-sheen {
+    opacity: 0.5;
+}
+
 .tick {
-    stroke: var(--hairline);
+    stroke: rgba(255, 255, 255, 0.14);
 }
 
 .tick-major {
@@ -172,39 +238,43 @@
 }
 
 .needle {
-    stroke-width: 3;
-    stroke-linecap: round;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6));
     transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.pivot {
-    fill: var(--bezel);
-    stroke: var(--hairline);
+.pivot-ring {
+    fill: url(#pivotGrad);
+    stroke: rgba(0, 0, 0, 0.6);
     stroke-width: 1.5;
+}
+
+.pivot-cap {
+    fill: rgba(255, 255, 255, 0.25);
 }
 
 .gauge-readout {
     position: absolute;
     left: 50%;
-    bottom: 6px;
+    bottom: 2px;
     transform: translateX(-50%);
     display: flex;
     align-items: baseline;
-    gap: 3px;
+    gap: 4px;
 }
 
 .gauge-value {
     font-family: var(--font-mono);
     font-weight: 700;
-    font-size: 26px;
+    font-size: 37px;
     font-variant-numeric: tabular-nums;
     color: var(--text);
+    text-shadow: 0 0 18px rgba(214, 138, 69, 0.25);
 }
 
 .gauge-unit {
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: 13px;
+    font-size: 17px;
     color: var(--text-dim);
 }
 
@@ -212,17 +282,31 @@
     flex: 1;
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
+    gap: 12px;
 }
 
 .lcd-readout {
-    background: var(--panel-2);
-    border: 1px solid var(--hairline);
-    border-radius: 3px;
-    padding: 8px 10px;
+    position: relative;
+    background: linear-gradient(180deg, var(--panel-2) 0%, #0d0f13 100%);
+    border: 1px solid rgba(0, 0, 0, 0.6);
+    border-radius: 5px;
+    padding: 11px 14px;
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 3px;
+    box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.65),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.03),
+        0 1px 0 rgba(255, 255, 255, 0.04);
+    overflow: hidden;
+}
+
+.lcd-readout::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, transparent 30%);
+    pointer-events: none;
 }
 
 .lcd-label {
@@ -230,33 +314,63 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    font-size: 10px;
+    font-size: 12px;
     color: var(--text-dim);
 }
 
 .lcd-value {
     font-family: var(--font-mono);
     font-weight: 700;
-    font-size: 17px;
+    font-size: 24px;
     font-variant-numeric: tabular-nums;
     color: var(--text);
+    text-shadow: 0 0 10px rgba(241, 236, 224, 0.18);
 }
 
 .lcd-unit {
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: 11px;
-    margin-left: 3px;
+    font-size: 14px;
+    margin-left: 4px;
     color: var(--text-dim);
+    text-shadow: none;
 }
 
 /* -- Strip chart -- */
 
+.strip-chart-wrap {
+    position: relative;
+    margin-top: 28px;
+    background: linear-gradient(180deg, var(--panel-2) 0%, #0d0f13 100%);
+    border: 1px solid rgba(0, 0, 0, 0.6);
+    border-radius: 5px;
+    box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.65),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+    padding: 11px 14px 9px;
+}
+
+.strip-chart-label {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 11px;
+    color: var(--text-dim);
+    display: block;
+    margin-bottom: 6px;
+}
+
 .strip-chart {
     width: 100%;
-    height: 56px;
-    margin-top: 20px;
+    height: 68px;
     display: block;
+}
+
+.strip-grid {
+    stroke: rgba(255, 255, 255, 0.06);
+    stroke-width: 1;
+    stroke-dasharray: 2 3;
 }
 
 .strip-baseline {
@@ -264,9 +378,14 @@
     stroke-width: 1;
 }
 
+.strip-area {
+    stroke: none;
+}
+
 .strip-trace {
     fill: none;
-    stroke-width: 1.5;
+    stroke-width: 1.75;
     stroke-linejoin: round;
     stroke-linecap: round;
+    filter: drop-shadow(0 0 3px currentColor);
 }

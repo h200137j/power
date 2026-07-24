@@ -1,14 +1,18 @@
 :root {
-  --bg: #14171c;
-  --panel: #1b1f26;
-  --panel-2: #20252d;
-  --bezel: #2b313b;
-  --text: #e9e4d8;
+  --bg: #0b0d10;
+  --panel: #1e222a;
+  --panel-hi: #262b34;
+  --panel-2: #14171c;
+  --bezel: #32393f;
+  --bezel-hi: #4a525c;
+  --text: #f1ece0;
   --text-dim: #7d828b;
   --hairline: #3a4048;
-  --copper: #c97c3d;
-  --teal: #4fb6a8;
-  --warn: #d65a4a;
+  --copper: #d68a45;
+  --copper-dim: #8a5a2f;
+  --teal: #52c2b2;
+  --warn: #e2604a;
+  --screw: #565d66;
 
   --font-display: "Big Shoulders Display", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
