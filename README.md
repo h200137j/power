@@ -126,6 +126,3 @@ go test ./...
 
 `battery_test.go` covers both sysfs variants against fixture data, including this exact laptop's real field layout.
 
-## Known issue
-
-Closing the window relies on Wails' `HideWindowOnClose` option (GTK's `gtk_widget_hide_on_delete`). It's tested via the tray's own show/hide/quit actions, which are solid — but if the native close (X) button ever crashes the window on your system, use the tray's **Quit** instead and open an issue.
