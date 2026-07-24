@@ -5,6 +5,7 @@ go 1.25.0
 require (
 	github.com/energye/systray v1.0.3
 	github.com/wailsapp/wails/v2 v2.13.0
+	golang.org/x/image v0.44.0
 )
 
 require (
@@ -35,7 +36,7 @@ require (
 	golang.org/x/crypto v0.51.0 // indirect
 	golang.org/x/net v0.54.0 // indirect
 	golang.org/x/sys v0.44.0 // indirect
-	golang.org/x/text v0.37.0 // indirect
+	golang.org/x/text v0.40.0 // indirect
 )
 
 // replace github.com/wailsapp/wails/v2 v2.13.0 => /home/uriel/go/pkg/mod

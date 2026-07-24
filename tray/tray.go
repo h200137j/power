@@ -4,6 +4,7 @@ package tray
 
 import (
 	"context"
+	"fmt"
 
 	"power/assets"
 
@@ -30,6 +31,24 @@ func (t *Tray) SetContext(ctx context.Context) {
 // Run blocks running the tray's event loop; call it from its own goroutine.
 func (t *Tray) Run() {
 	systray.Run(t.onReady, t.onExit)
+}
+
+// SetStatus updates the tray icon, label, and tooltip with the current
+// wattage and charge state. The wattage is baked directly into the icon
+// pixels: most GNOME tray extensions never render the Title as a visible
+// panel label, only the icon graphic itself.
+func (t *Tray) SetStatus(watts float64, status string) {
+	systray.SetIcon(renderStatusIcon(watts, status))
+
+	label := fmt.Sprintf("%.1fW", watts)
+	switch status {
+	case "Charging":
+		label = "⚡ " + label
+	case "Full":
+		label = "✓ " + label
+	}
+	systray.SetTitle(label)
+	systray.SetTooltip(fmt.Sprintf("Power Monitor — %s · %.1fW", status, watts))
 }
 
 func (t *Tray) showWindow() {

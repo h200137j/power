@@ -121,12 +121,39 @@
 .nameplate-state {
     display: flex;
     align-items: center;
-    gap: 11px;
+    gap: 10px;
+}
+
+.plug-pill,
+.state-pill {
+    display: flex;
+    align-items: center;
+    gap: 9px;
     padding: 7px 14px 7px 11px;
     background: rgba(0, 0, 0, 0.25);
     border: 1px solid rgba(0, 0, 0, 0.4);
     border-radius: 24px;
     box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.plug-icon {
+    width: 15px;
+    height: 15px;
+    color: var(--text-dim);
+    transition: color 0.3s ease, filter 0.3s ease;
+}
+
+.plug-pill.plugged .plug-icon {
+    color: var(--copper);
+    filter: drop-shadow(0 0 4px rgba(214, 138, 69, 0.5));
+}
+
+.plug-pill.plugged .nameplate-eyebrow {
+    color: var(--text);
+}
+
+.plug-pill.unplugged {
+    opacity: 0.75;
 }
 
 .state-led {

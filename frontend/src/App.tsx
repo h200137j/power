@@ -71,6 +71,7 @@ export default function App() {
                     serial={info.SerialNumber}
                     status={info.Status}
                     capacityPct={info.CapacityPct}
+                    acOnline={info.ACOnline}
                 />
 
                 <div className="readout-row">

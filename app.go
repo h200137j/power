@@ -40,6 +40,7 @@ func (a *App) pollLoop(ctx context.Context) {
 			return
 		}
 		runtime.EventsEmit(ctx, "power:update", info)
+		a.tray.SetStatus(info.PowerW, info.Status)
 	}
 
 	emit()
