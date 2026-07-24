@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Power Monitor
+Comment=Battery and power telemetry monitor
+Exec=/usr/bin/power-monitor
+Icon=power-monitor
+Terminal=false
+Categories=Utility;System;

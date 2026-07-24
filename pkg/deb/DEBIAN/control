@@ -1,0 +1,11 @@
+Package: power-monitor
+Version: 1.0.0
+Section: utils
+Priority: optional
+Architecture: amd64
+Maintainer: Power Monitor <noreply@example.com>
+Depends: libgtk-3-0, libwebkit2gtk-4.1-0, libayatana-appindicator3-1
+Description: Battery and power telemetry monitor
+ Native Linux desktop app showing live battery power stats
+ (voltage, current, wattage, health, charge state) read from
+ /sys/class/power_supply, with a system tray icon.
