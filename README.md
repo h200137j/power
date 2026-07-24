@@ -40,12 +40,32 @@ The `webkit2_41` build tag is needed on distros (like Ubuntu 24.04+) that ship `
 
 The built binary lands at `build/bin/power`.
 
+### Installing as a `.deb`
+
+There's no installer wizard, just a plain Debian package built from the binary + a desktop entry + icons:
+
+```bash
+mkdir -p pkg/deb/DEBIAN pkg/deb/usr/bin pkg/deb/usr/share/applications \
+         pkg/deb/usr/share/icons/hicolor/{32x32,256x256}/apps
+
+cp build/bin/power pkg/deb/usr/bin/power-monitor
+cp assets/icon-32.png pkg/deb/usr/share/icons/hicolor/32x32/apps/power-monitor.png
+cp assets/appicon.png pkg/deb/usr/share/icons/hicolor/256x256/apps/power-monitor.png
+# DEBIAN/control and usr/share/applications/power-monitor.desktop are checked into pkg/deb/
+
+dpkg-deb --build --root-owner-group pkg/deb pkg/power-monitor_1.0.0_amd64.deb
+sudo dpkg -i pkg/power-monitor_1.0.0_amd64.deb
+```
+
+This installs the binary to `/usr/bin/power-monitor`, adds it to your applications menu, and registers the icon in the hicolor theme.
+
 ## Usage
 
 Run it directly to open the window, or run with `--tray` to start hidden with only the tray icon:
 
 ```bash
-./build/bin/power --tray
+power-monitor --tray          # if installed via .deb
+./build/bin/power --tray       # if run from the build dir
 ```
 
 **Tray menu:**
@@ -54,6 +74,10 @@ Run it directly to open the window, or run with `--tray` to start hidden with on
 - **Quit** — actually exits the app
 
 Closing the window with its close button hides it to the tray rather than quitting; the tray's **Quit** is the real exit.
+
+### The tray icon
+
+Most GNOME tray implementations (including Ubuntu's `ubuntu-appindicators` extension) never render a text label next to a status icon — only the icon graphic itself shows in the panel. So the current wattage is drawn directly into the tray icon's pixels each second: a small filled circle, copper while charging and teal while discharging, with the rounded watt number inside it. Hovering it still shows the fuller tooltip (`Power Monitor — Charging · 9.1W`).
 
 ## How it works
 
@@ -77,10 +101,12 @@ power/
 │   └── battery_test.go
 ├── tray/
 │   ├── tray.go             # system tray menu
+│   ├── icon.go              # renders the live wattage into the tray icon
 │   └── autostart.go        # XDG autostart entry management
 ├── assets/
 │   ├── icon.svg             # source icon
 │   └── assets.go            # embedded tray icon PNG
+├── pkg/deb/                 # .deb package skeleton (DEBIAN/control, .desktop entry)
 └── frontend/
     └── src/
         ├── App.tsx
